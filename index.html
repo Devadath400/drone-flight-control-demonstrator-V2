@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drone Flight Control Demonstrator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Drone Flight Control Demonstrator</h1>
+      <p>Interactive explanation of quadcopter flight controls</p>
+    </div>
+    <button id="resetBtn" class="reset-button" type="button" title="Reset controls">Reset</button>
+  </header>
+
+  <main class="dashboard">
+    <section class="flight-deck" aria-label="Drone view and virtual transmitter">
+      <article class="panel stick-card left-stick-card">
+        <div class="stick-label">Left Stick</div>
+        <div class="stick-axis top">Throttle</div>
+        <div class="joystick" id="leftStick" data-stick="left" aria-label="Throttle and yaw joystick">
+          <div class="axis-line vertical"></div>
+          <div class="axis-line horizontal"></div>
+          <div class="stick-knob" id="leftKnob"></div>
+        </div>
+        <div class="stick-row">
+          <span>Yaw</span>
+          <output id="yawValue">0</output>
+        </div>
+        <div class="stick-row">
+          <span>Throttle</span>
+          <output id="throttleValue">0%</output>
+        </div>
+      </article>
+
+      <section class="panel viewport-panel" aria-label="Three dimensional drone viewport">
+        <div class="viewport-toolbar">
+          <div>
+            <span class="panel-title-inline">3D Flight Response</span>
+            <span class="hint">Drag camera | Double click reset</span>
+          </div>
+          <div class="compass">
+            <div class="compass-needle" id="compassNeedle"></div>
+            <span id="headingReadout">000&deg;</span>
+          </div>
+        </div>
+        <div id="sceneContainer"></div>
+        <div class="instrument-strip">
+          <div class="instrument horizon">
+            <div class="horizon-window">
+              <div class="horizon-plane" id="horizonPlane"></div>
+              <div class="horizon-mark"></div>
+            </div>
+            <span>Artificial Horizon</span>
+          </div>
+          <div class="instrument altitude">
+            <div class="altitude-track">
+              <div class="altitude-fill" id="altitudeFill"></div>
+            </div>
+            <span>Altitude <strong id="altitudeGauge">0.0 m</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <article class="panel stick-card right-stick-card">
+        <div class="stick-label">Right Stick</div>
+        <div class="stick-axis top">Pitch</div>
+        <div class="joystick" id="rightStick" data-stick="right" aria-label="Pitch and roll joystick">
+          <div class="axis-line vertical"></div>
+          <div class="axis-line horizontal"></div>
+          <div class="stick-knob" id="rightKnob"></div>
+        </div>
+        <div class="stick-row">
+          <span>Roll</span>
+          <output id="rollValue">0</output>
+        </div>
+        <div class="stick-row">
+          <span>Pitch</span>
+          <output id="pitchValue">0</output>
+        </div>
+      </article>
+
+      <div class="legend">
+        <div><span class="legend-swatch throttle"></span>Throttle: collective lift</div>
+        <div><span class="legend-swatch pitch"></span>Pitch: nose forward/back</div>
+        <div><span class="legend-swatch roll"></span>Roll: bank left/right</div>
+        <div><span class="legend-swatch yaw"></span>Yaw: rotate heading</div>
+      </div>
+    </section>
+
+    <aside class="panel telemetry-panel" aria-labelledby="telemetry-title">
+      <div class="panel-title">
+        <span id="telemetry-title">Live Telemetry</span>
+        <span class="live-pill">Live</span>
+      </div>
+      <div class="telemetry-grid">
+        <div><span>Throttle</span><strong id="telemetryThrottle">0%</strong></div>
+        <div><span>Yaw</span><strong id="telemetryYaw">0&deg;</strong></div>
+        <div><span>Pitch</span><strong id="telemetryPitch">0&deg;</strong></div>
+        <div><span>Roll</span><strong id="telemetryRoll">0&deg;</strong></div>
+        <div><span>Altitude</span><strong id="telemetryAltitude">0.0 m</strong></div>
+        <div><span>Heading</span><strong id="telemetryHeading">000&deg;</strong></div>
+      </div>
+
+      <div class="motor-panel">
+        <div class="subhead">Motor RPM</div>
+        <div class="motors" id="motorIndicators"></div>
+      </div>
+    </aside>
+
+    <section class="panel explanation-panel" aria-labelledby="explanation-title">
+      <div class="panel-title">
+        <span id="explanation-title">Educational Explanation</span>
+      </div>
+      <div class="explanation-copy">
+        <h2 id="explanationHeading">READY</h2>
+        <p id="explanationBody">Move a stick or use the keyboard to show how each control changes motor thrust and aircraft attitude.</p>
+        <p id="explanationResult">Result: The quadcopter is holding a neutral attitude.</p>
+      </div>
+    </section>
+
+    <section class="panel mix-panel" aria-labelledby="mix-title">
+      <div class="panel-title">
+        <span id="mix-title">Control Mix</span>
+      </div>
+      <table class="mix-table">
+        <thead>
+          <tr>
+            <th></th>
+            <th>M1</th>
+            <th>M2</th>
+            <th>M3</th>
+            <th>M4</th>
+          </tr>
+        </thead>
+        <tbody id="mixTableBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
